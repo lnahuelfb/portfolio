@@ -1,0 +1,28 @@
+---
+import { contact, profile } from '../data/site';
+
+const link = 'inline-flex min-h-11 items-center text-fg hover:text-accent';
+---
+
+<footer id="contacto" class="flex flex-col gap-5 border-t border-line pt-16 pb-12">
+  <h2 class="m-0 max-w-[820px] text-[28px] leading-[1.12] font-bold tracking-[-0.02em] sm:text-[40px]">
+    {contact.title}
+  </h2>
+  <p class="m-0 text-[17px] text-muted sm:text-[19px]">{contact.subtitle}</p>
+  {
+    profile.email && (
+      <a
+        href={`mailto:${profile.email}`}
+        class="self-start text-xl font-semibold break-all text-accent no-underline hover:underline sm:text-[28px]"
+      >
+        {profile.email}
+      </a>
+    )
+  }
+  <div class="flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
+    <a href={profile.linkedin} target="_blank" rel="noopener" class={link}>LinkedIn</a>
+    <a href={profile.github} target="_blank" rel="noopener" class={link}>GitHub</a>
+    {profile.cvUrl && <a href={profile.cvUrl} download class={link}>Descargar CV</a>}
+  </div>
+  <p class="m-0 mt-10 text-[13px] text-subtle">© {new Date().getFullYear()} {profile.name}</p>
+</footer>

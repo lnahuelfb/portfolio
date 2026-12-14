@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/site';
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<article class="flex min-w-0 flex-col gap-3 rounded-2xl bg-surface p-6">
+  {
+    p.image ? (
+      <Image
+        src={p.image}
+        alt={p.imageAlt}
+        widths={[480, 960]}
+        sizes="(min-width: 768px) 500px, 100vw"
+        class="aspect-video w-full rounded-[10px] border border-border object-cover"
+      />
+    ) : (
+      <div
+        aria-hidden="true"
+        class="flex aspect-video items-center justify-center rounded-[10px] border border-dashed border-border bg-bg p-3 text-center text-[13px] text-subtle"
+      >
+        [{p.imagePlaceholder}]
+      </div>
+    )
+  }
+  <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+    <h3 class="m-0 text-[19px] leading-[1.3] font-semibold">{p.title}</h3>
+    <span class:list={['text-[13px]', p.status.live ? 'text-ok' : 'text-subtle']}>{p.status.label}</span>
+  </div>
+  <p class="m-0 text-[15px] text-muted">{p.description}</p>
+  <p class="m-0 font-mono text-xs text-subtle">{p.stack.join(' · ')}</p>
+  {
+    p.links.length > 0 && (
+      <div class="mt-auto flex flex-wrap gap-x-5">
+        {p.links.map((l) => (
+          <a
+            href={l.href}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent no-underline hover:underline"
+          >
+            {l.label} <span aria-hidden="true">↗</span>
+            <span class="sr-only">: {p.title} (se abre en otra pestaña)</span>
+          </a>
+        ))}
+      </div>
+    )
+  }
+</article>

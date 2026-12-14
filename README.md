@@ -1,74 +1,50 @@
-# nahuelfb.com
+# nahuelfb.com · Nahuel Fernandez Beschtedt
 
-Source of my one-page portfolio: [nahuelfb.com](https://nahuelfb.com).
+Portfolio personal: Full Stack Developer con foco en backend.
 
-It is a sales page for B2B clients who need web data collection and automation (scrapers, data pipelines, job queues, retries and monitoring). Because performance is part of that pitch, the site is built to load as fast as possible everywhere.
+**Stack:** Astro · TypeScript · Tailwind CSS v4
 
-## Performance
+## Por qué Astro (y sin React)
 
-Lighthouse on the live site, run on 25 Oct 2026 in a clean browser profile:
+Es un sitio de contenido estático, así que elegí la herramienta que mejor encaja:
 
-| | Performance | Accessibility | Best practices | SEO |
-|---|---|---|---|---|
-| Desktop | 100 | 100 | 100 | 100 |
-| Mobile | 97 | 100 | 100 | 100 |
+- **0 KB de JavaScript** enviado al navegador: todo se renderiza a HTML en el build.
+- **Sin islas de React.** No hay interactividad que las justifique; agregar el runtime solo para anclas y links sería peso sin beneficio. Si aparece algo realmente interactivo, se suma con `npx astro add react`.
+- **Componentes `.astro` tipados**, con sintaxis tipo JSX y props en TypeScript.
+- **Fuentes self-hosted** con Fontsource (sin requests a Google Fonts).
 
-How it stays fast:
+Mis proyectos en React / Node están en la sección de proyectos y en [GitHub](https://github.com/lnahuelfb).
 
-- **Static export** (`output: "export"`): every page is built once, so Vercel only serves files from its CDN. There is no server work per visit.
-- **Almost no client JavaScript.** Everything is a server component except the theme toggle and the copy-email button. The first load is about 179 KB of gzipped JS, which is mostly the React and Next.js runtime.
-- **Inline CSS** (Tailwind v4, `experimental.inlineCss`), so styles never block the first paint.
-- **Fonts:** Geist and Geist Mono, self-hosted through `next/font` with `display: swap`. No third-party requests.
-- **Images:** the only image is the 192 px WebP headshot (3 KB). Icons are inline SVG and the architecture diagram is plain HTML and CSS, so it reflows on small screens.
-- **Motion:** only 150 ms color transitions, and none with `prefers-reduced-motion`.
-- **Caching and headers:** `vercel.json` sets security headers and the content type of the Open Graph image. Hashed assets get immutable caching from Vercel.
-
-## Stack
-
-- [Next.js](https://nextjs.org) (App Router, static export) and React
-- [Tailwind CSS](https://tailwindcss.com) v4, with design tokens as CSS variables
-- [next-themes](https://github.com/pacocoursey/next-themes) for light and dark mode (system default, no flash)
-- TypeScript
-- Vercel for hosting and cookie-free analytics, Cloudflare for DNS
-
-## Accessibility
-
-Semantic landmarks, a skip link, 44 px touch targets, visible focus rings, WCAG AA contrast in both themes, and a text alternative for the architecture diagram. The copy-email button reports success and failure to screen readers.
-
-## Project structure
+## Estructura
 
 ```
-app/            layout, page, Open Graph image, robots and sitemap
-components/     one component per section (Hero, CaseStudy, HowIWork, ...)
-lib/site.ts     contact details, site URL and the availability flag
-public/         headshot
-portfolio-design/   design spec and mockups the site was built from
+src/
+├── data/site.ts        # Todo el contenido del sitio (textos, links, proyectos, stack)
+├── layouts/Base.astro  # <head>, SEO, Open Graph y skip link
+├── components/         # Una sección por componente
+├── pages/index.astro   # Composición de la página
+└── styles/global.css   # Tokens de diseño (@theme) y estilos base
 ```
 
-The spec in `portfolio-design/DESIGN.md` is the source of truth for the tokens, layout and copy.
+Para cambiar textos o datos, se edita solamente `src/data/site.ts`.
 
-## Run it locally
-
-Requires Node.js 20.9 or newer.
+## Desarrollo
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:4321
+npm run build    # astro check + build estático en dist/
+npm run preview
 ```
 
-Other scripts:
+## Pendientes antes de publicar
 
-```bash
-npm run build       # static export to ./out
-npm run start       # serve ./out locally
-npm run typecheck
-```
+Los campos en `null` de `src/data/site.ts` (marcados con `TODO`) se ocultan o muestran un recuadro de reemplazo hasta completarse, y el build los lista por consola:
 
-## Configuration
+- [ ] CV en PDF dentro de `public/` (`profile.cvUrl`)
+- [ ] Capturas de los proyectos en `src/assets/` (`projects[].image`)
+- [ ] Un resultado concreto en la experiencia de TI Negocios
 
-Everything that changes between deployments lives in `lib/site.ts`: name, email, social links, the site URL and `available`, which shows or hides the "taking on new pilots" line. The URL can also be set with the `NEXT_PUBLIC_SITE_URL` environment variable.
+## Historial
 
-## Notes
-
-- Dependencies are updated weekly by Dependabot, with minor and patch updates grouped into one pull request.
-- The case study on the page is real client work and is anonymized, so its source is not public.
+Hasta diciembre de 2026 este repo tenía el sitio B2B en Next.js, que se muda a `services.nahuelfb.com`. Ese código quedó en la rama [`nextjs-legacy`](https://github.com/lnahuelfb/portfolio/tree/nextjs-legacy).

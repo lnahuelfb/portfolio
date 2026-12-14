@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
+import Contact from '../components/Contact.astro';
+import { pendingTodos } from '../data/site';
+
+const todos = pendingTodos();
+if (todos.length) {
+  console.warn(`\n[portfolio] Placeholders pendientes en src/data/site.ts:\n  - ${todos.join('\n  - ')}\n`);
+}
+---
+
+<Base>
+  <Nav />
+  <main id="contenido">
+    <Hero />
+    <CaseStudy />
+    <Projects />
+    <Experience />
+  </main>
+  <Contact />
+</Base>

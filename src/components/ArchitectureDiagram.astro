@@ -1,0 +1,47 @@
+---
+type Node = { title: string; detail: string; highlight?: boolean };
+type Row = Node | Node[];
+
+const rows: Row[] = [
+  { title: 'React', detail: 'pedido y lectura del informe' },
+  { title: 'API · FastAPI', detail: 'orquesta módulos y reintentos' },
+  { title: 'Redis · colas', detail: 'informes por usuario, scrapers por peso', highlight: true },
+  [
+    { title: '6 APIs', detail: 'integraciones' },
+    { title: '32 scrapers', detail: 'Playwright' },
+  ],
+  { title: 'MySQL', detail: 'informe consolidado' },
+];
+
+const box = (n: Node) =>
+  n.highlight ? 'border-accent bg-accent/8' : 'border-border bg-bg';
+---
+
+<figure
+  class="m-0 flex flex-[1_1_340px] flex-col gap-2 self-start rounded-2xl bg-surface p-6 font-mono text-[13px]"
+>
+  <ol class="m-0 flex list-none flex-col gap-2 p-0" aria-label="Flujo de la plataforma">
+    {
+      rows.map((row, i) => (
+        <li class="flex flex-col gap-2">
+          {i > 0 && (
+            <span aria-hidden="true" class="text-center leading-none text-accent">
+              ↓
+            </span>
+          )}
+          <div class="flex gap-2">
+            {(Array.isArray(row) ? row : [row]).map((n) => (
+              <div class={`min-w-0 flex-1 rounded-[10px] border px-3.5 py-3 ${box(n)}`}>
+                <div class={n.highlight ? 'text-accent-soft' : 'text-fg'}>{n.title}</div>
+                <div class="text-xs text-subtle">{n.detail}</div>
+              </div>
+            ))}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption class="mt-1.5 font-sans text-xs text-subtle">
+    Esquema ilustrativo. Sin datos reales del cliente.
+  </figcaption>
+</figure>

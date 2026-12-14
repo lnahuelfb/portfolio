@@ -1,0 +1,49 @@
+---
+import ArchitectureDiagram from './ArchitectureDiagram.astro';
+import Tag from './Tag.astro';
+import { caseStudy as c } from '../data/site';
+---
+
+<section id="caso" aria-labelledby="caso-title" class="flex flex-col gap-8 pt-8 pb-24">
+  <div class="flex flex-col gap-3">
+    <p class="eyebrow">{c.eyebrow}</p>
+    <h2 id="caso-title" class="m-0 text-[28px] leading-[1.15] font-bold tracking-[-0.02em] sm:text-4xl">
+      {c.title}
+    </h2>
+    <ul class="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Tecnologías">
+      {c.tags.map((t) => <li><Tag>{t}</Tag></li>)}
+    </ul>
+  </div>
+
+  <div class="flex flex-wrap gap-12">
+    <div class="flex min-w-0 flex-[999_1_440px] flex-col gap-7">
+      <div>
+        <h3 class="subhead mb-1.5">El problema</h3>
+        <p class="m-0 text-[17px] text-fg-soft">{c.problem}</p>
+      </div>
+      <div>
+        <h3 class="subhead mb-1.5">Qué construí</h3>
+        <p class="m-0 text-[17px] text-fg-soft">{c.built}</p>
+      </div>
+      <div>
+        <h3 class="subhead mb-2.5">Decisiones técnicas</h3>
+        <ol class="m-0 flex flex-col gap-2 pl-[22px] text-base text-muted">
+          {
+            c.decisions.map((d) => (
+              <li>
+                <strong class="font-semibold text-fg">{d.title}</strong> {d.body}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div>
+        <h3 class="subhead mb-1.5">Resultado</h3>
+        <p class="m-0 text-[17px] text-fg-soft">
+          {c.result.before} <strong class="text-accent">{c.result.highlight}</strong>{' '}{c.result.after}
+        </p>
+      </div>
+    </div>
+    <ArchitectureDiagram />
+  </div>
+</section>

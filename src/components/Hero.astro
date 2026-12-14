@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { hero, profile } from '../data/site';
+
+const btnBase =
+  'inline-flex min-h-12 items-center gap-2 rounded-[10px] px-[18px] text-[15px] font-medium no-underline transition-colors';
+const btnGhost = `${btnBase} border border-border text-fg hover:border-subtle`;
+---
+
+<header id="inicio" class="flex flex-col gap-7 pt-12 pb-16 sm:pt-[72px]">
+  <div class="flex flex-wrap items-center gap-4">
+    {
+      profile.photo ? (
+        <Image
+          src={profile.photo}
+          alt={profile.name}
+          width={128}
+          height={128}
+          loading="eager"
+          class="size-16 shrink-0 rounded-full border-2 border-accent object-cover"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          class="flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-line font-mono text-lg font-bold text-accent"
+        >
+          NF
+        </div>
+      )
+    }
+    <div class="flex flex-col gap-0.5">
+      <span class="font-mono text-sm text-accent">{profile.role}</span>
+      <span class="inline-flex items-center gap-2 text-sm text-muted">
+        <span aria-hidden="true" class="size-2 rounded-full bg-ok"></span>
+        {profile.availability}
+      </span>
+    </div>
+  </div>
+
+  <h1 class="m-0 max-w-[900px] text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-5xl lg:text-[56px]">
+    {hero.titleStart} <span class="text-accent">{hero.titleHighlight}</span>.
+  </h1>
+  <p class="m-0 max-w-[680px] text-[17px] text-muted sm:text-[19px]">{hero.intro}</p>
+
+  <div class="flex flex-wrap gap-2.5">
+    {
+      profile.email && (
+        <a
+          href={`mailto:${profile.email}`}
+          class={`${btnBase} bg-accent px-5 font-semibold text-bg hover:bg-accent-soft`}
+        >
+          <Icon name="mail" />
+          Escribime
+        </a>
+      )
+    }
+    {
+      profile.cvUrl && (
+        <a href={profile.cvUrl} download class={btnGhost}>
+          <Icon name="download" />
+          Descargar CV
+        </a>
+      )
+    }
+    <a href={profile.linkedin} target="_blank" rel="noopener" class={btnGhost}>LinkedIn</a>
+    <a href={profile.github} target="_blank" rel="noopener" class={btnGhost}>GitHub</a>
+  </div>
+
+  <dl class="mt-4 mb-0 flex flex-wrap border-y border-line">
+    {
+      hero.metrics.map((m) => (
+        <div class="flex flex-[1_1_220px] flex-col-reverse gap-0.5 py-[22px] pr-6">
+          <dt class="text-sm text-subtle">{m.label}</dt>
+          <dd class="m-0 text-[34px] font-bold tracking-[-0.02em] text-fg">{m.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</header>
